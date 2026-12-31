@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mounees Kumar R — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #17100f;
+        --mute: #5d504c;
+        --red: #d3141f;
+        --line: #e2d6cf;
+        --cream: #fbf6f1;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      html,
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: #fff;
+        color: var(--ink);
+        font: 9pt/1.38 'Instrument Sans', Arial, sans-serif;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 10mm 12mm 8mm;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* header */
+      .top {
+        display: grid;
+        grid-template-columns: auto auto 1fr auto;
+        align-items: center;
+        gap: 11px;
+        padding-bottom: 8px;
+        border-bottom: 2.5px solid var(--ink);
+      }
+      .shot {
+        width: 46px;
+        height: 46px;
+        border-radius: 9px;
+        object-fit: cover;
+        object-position: 50% 14%;
+        box-shadow: 0 0 0 1.5px var(--line), 0 0 0 3px #fff, 0 0 0 4px var(--red);
+      }
+      .mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 400 18px/1 'Anton', Impact, sans-serif;
+        letter-spacing: 0.5px;
+        transform: skewX(-6deg);
+      }
+      h1 {
+        font: 400 26pt/0.98 'Anton', Impact, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .role {
+        margin-top: 3px;
+        color: var(--red);
+        font: 600 8.4pt/1.2 'Instrument Sans', Arial, sans-serif;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .contact {
+        text-align: right;
+        display: grid;
+        gap: 1px;
+        font: 500 7.4pt/1.42 'JetBrains Mono', Consolas, monospace;
+        color: var(--ink);
+      }
+      .contact span:first-child {
+        color: var(--red);
+      }
+      .contact a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* headline strip */
+      .strip {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 0 6px;
+        border-bottom: 1px solid var(--line);
+        font: 500 7.6pt/1.2 'JetBrains Mono', Consolas, monospace;
+        color: var(--mute);
+      }
+      .strip b {
+        color: var(--red);
+        font-weight: 600;
+      }
+
+      /* layout */
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.66fr) minmax(0, 1fr);
+        gap: 15px;
+        padding-top: 9px;
+      }
+      section {
+        margin-bottom: 8.5px;
+      }
+      section:last-child {
+        margin-bottom: 0;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 4px;
+        font: 400 11pt/1.1 'Anton', Impact, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--ink);
+      }
+      h2::before {
+        content: '';
+        width: 4px;
+        height: 11px;
+        background: var(--red);
+        transform: skewX(-8deg);
+        flex: none;
+      }
+      p {
+        color: #2a211f;
+      }
+      .entry {
+        padding: 4px 0 5px;
+        border-top: 1px solid var(--line);
+      }
+      .entry:first-of-type {
+        border-top: 0;
+        padding-top: 1px;
+      }
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .entry h3 {
+        font: 700 9.5pt/1.25 'Instrument Sans', Arial, sans-serif;
+        letter-spacing: -0.005em;
+      }
+      .when {
+        flex: none;
+        font: 500 7.2pt/1.3 'JetBrains Mono', Consolas, monospace;
+        color: var(--red);
+        white-space: nowrap;
+      }
+      .org {
+        color: var(--mute);
+        font-size: 8.4pt;
+        margin-bottom: 1.5px;
+      }
+      .org a {
+        color: var(--red);
+        text-decoration: none;
+        font-family: 'JetBrains Mono', Consolas, monospace;
+        font-size: 7.2pt;
+      }
+      ul {
+        padding-left: 12px;
+        display: grid;
+        gap: 1.1px;
+      }
+      li {
+        color: #2a211f;
+      }
+      li::marker {
+        color: var(--red);
+      }
+      main .entry li a {
+        color: var(--red);
+        text-decoration: none;
+        font: 500 7.2pt/1.3 'JetBrains Mono', Consolas, monospace;
+        white-space: nowrap;
+      }
+      .more {
+        margin-top: 4px;
+        padding: 5px 7px;
+        background: var(--cream);
+        border-left: 2px solid var(--red);
+        font-size: 8.3pt;
+        line-height: 1.4;
+      }
+      .more b {
+        font-weight: 700;
+      }
+
+      /* sidebar */
+      .side h2 {
+        font-size: 10.2pt;
+      }
+      .edu {
+        display: grid;
+        gap: 4.5px;
+      }
+      .edu div {
+        padding-top: 4px;
+        border-top: 1px solid var(--line);
+      }
+      .edu div:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .edu b {
+        display: block;
+        font-size: 9pt;
+      }
+      .edu span {
+        display: block;
+        color: var(--mute);
+        font-size: 8.2pt;
+      }
+      .edu i {
+        display: block;
+        font-style: normal;
+        font: 500 7.3pt/1.4 'JetBrains Mono', Consolas, monospace;
+        color: var(--red);
+      }
+      .skill {
+        padding: 3.4px 0 3.8px;
+        border-top: 1px solid var(--line);
+      }
+      .skill:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .skill b {
+        display: block;
+        font-size: 8.4pt;
+        margin-bottom: 0.5px;
+      }
+      .skill span {
+        color: var(--mute);
+        font-size: 8.3pt;
+        line-height: 1.38;
+      }
+      .award {
+        display: grid;
+        gap: 4px;
+        padding-left: 10px;
+        list-style: none;
+      }
+      .award li {
+        position: relative;
+        font-size: 8.3pt;
+        line-height: 1.38;
+      }
+      .award li::before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 5px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--red);
+      }
+
+      .foot {
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--mute);
+        font: 500 7.1pt/1.4 'JetBrains Mono', Consolas, monospace;
+      }
+      .foot b {
+        color: var(--ink);
+      }
+      strong {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <img class="shot" src="../public/mk-profile.jpg" alt="" />
+        <div class="mark">MK</div>
+        <div>
+          <h1>Mounees Kumar R</h1>
+          <div class="role">Full Stack Developer · Mendix Developer · UI/UX Designer</div>
+        </div>
+        <div class="contact">
+          <span>Dharapuram, Tiruppur, Tamil Nadu</span>
+          <span>+91 63811 64194 · mounees072004@gmail.com</span>
+          <span>linkedin.com/in/mouneeskumar · github.com/Mounees07</span>
+          <span>mounees-kumar-portfolio.vercel.app</span>
+        </div>
+      </header>
+
+      <div class="strip">
+        <span><b>8.37</b> CGPA (up to 7th sem.)</span>
+        <span><b>B.E. CSE</b> · BIT Erode · 2022–2026</span>
+        <span><b>SIH 2024</b> Grand Finale finalist</span>
+        <span><b>2nd place</b> C-Cubed, Conscientia '23</span>
+        <span><b>Mendix</b> Rapid Developer</span>
+      </div>
+
+      <div class="cols">
+        <main>
+          <section>
+            <h2>Profile</h2>
+            <p>
+              Computer Science graduate with entry-level experience in software development and a
+              strong foundation in full-stack engineering. I build web and mobile applications with
+              React, Spring Boot, Node.js and Mendix, collaborate with diverse teams, and turn
+              complex requirements into dependable software. Finalist at the Smart India Hackathon
+              2024 Grand Finale.
+            </p>
+          </section>
+
+          <section>
+            <h2>Projects</h2>
+
+            <div class="entry">
+              <div class="entry-head">
+                <h3>Acadexa — Learning Content, Question Bank &amp; Assessment Platform</h3>
+                <span class="when">React · TypeScript · Express · Prisma</span>
+              </div>
+              <ul>
+                <li>
+                  Admin console to organise courses, chapters, topics and materials, bulk-import
+                  question banks and assemble assessments with marking schemes.
+                </li>
+                <li>
+                  Node/Express + Prisma REST API on PostgreSQL with JWT auth, role-based menus and
+                  attempt analytics; companion React student app.
+                  <a href="https://acadexa-admin-sable.vercel.app">acadexa-admin-sable.vercel.app</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="entry">
+              <div class="entry-head">
+                <h3>Academic Sync — Unified Academic Management &amp; Analytics</h3>
+                <span class="when">React 19 · Spring Boot · MySQL</span>
+              </div>
+              <ul>
+                <li>
+                  Role-based dashboards for students, faculty and administrators: attendance
+                  analytics, assignment tracking, evaluation and academic calendar.
+                </li>
+                <li>
+                  Spring Boot 3 / MySQL REST API with Firebase Auth and RBAC, plus PDF and Excel
+                  report exports.
+                  <a href="https://adadamic-sync-frontend-ufaq.vercel.app/login">adadamic-sync-frontend-ufaq.vercel.app</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="entry">
+              <div class="entry-head">
+                <h3>Expense Tracker — Personal Finance Dashboard</h3>
+                <span class="when">React · Express · PostgreSQL</span>
+              </div>
+              <ul>
+                <li>
+                  Tracks income and spending with category charts and budgets, exports PDF
+                  statements, and sends scheduled email reports via cron.
+                  <a href="https://expense-tracker-frontend-chi-nine.vercel.app/login">expense-tracker-frontend-chi-nine.vercel.app</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="entry">
+              <div class="entry-head">
+                <h3>Student–Alumni Interconnect Platform — Smart India Hackathon 2024</h3>
+                <span class="when">React · Express · MongoDB · Docker</span>
+              </div>
+              <ul>
+                <li>
+                  Frontend developer in a team of six; matches students with alumni by branch,
+                  skills and interests for mentorship, guidance and opportunities. Reached the
+                  Grand Finale (Dec 11–12, 2024).
+                </li>
+              </ul>
+            </div>
+
+            <div class="more">
+              <b>Also built:</b> Medicine Reminder (React Native, Expo, TypeScript — local
+              notifications and refill tracking), CrowdSource Management (React Native civic-issue
+              reporting), LEOFEST 2K24 website (HTML, CSS, JS —
+              <b>mounees07.github.io/Leofest2k24</b>), Event Management Portal (Django, MySQL),
+              Spam Classifications (Python, Streamlit).
+            </div>
+          </section>
+
+          <section>
+            <h2>Leadership &amp; Co-curricular</h2>
+            <ul>
+              <li>
+                <strong>Overall Student Co-ordinator</strong> — Leofest2K24 and LUNARA'24, Bannari
+                Amman Institute of Technology; active Leo Club (Lions Club) member since 2023.
+              </li>
+              <li>
+                <strong>National-level Paper Presentation</strong> — “Spam Classifications”,
+                Government College of Engineering, Erode; participant at Yugam, Kumaraguru College.
+              </li>
+            </ul>
+          </section>
+        </main>
+
+        <aside class="side">
+          <section>
+            <h2>Education</h2>
+            <div class="edu">
+              <div>
+                <b>B.E. Computer Science &amp; Engineering</b>
+                <i>2022 – 2026 · CGPA 8.37 / 10</i>
+                <span>Bannari Amman Institute of Technology, Erode. CGPA up to 7th semester.</span>
+              </div>
+              <div>
+                <b>Higher Secondary (HSC)</b>
+                <i>2022 · 96.5%</i>
+                <span>Ponnu Matriculation Higher Secondary School, Dharapuram.</span>
+              </div>
+              <div>
+                <b>SSLC</b>
+                <i>2020 · 98.2%</i>
+                <span>Ponnu Matriculation Higher Secondary School, Dharapuram.</span>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>Skills</h2>
+            <div class="skill">
+              <b>Frontend</b>
+              <span>React.js, Next.js, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, Bootstrap</span>
+            </div>
+            <div class="skill">
+              <b>Backend</b>
+              <span>Node.js, Express.js, Spring Boot, REST APIs, JWT, Spring Security, Prisma, Django</span>
+            </div>
+            <div class="skill">
+              <b>Languages</b>
+              <span>Java, Python, C, SQL, JavaScript, TypeScript</span>
+            </div>
+            <div class="skill">
+              <b>Data &amp; Cloud</b>
+              <span>MySQL, PostgreSQL, MongoDB, Firebase, Supabase, AWS</span>
+            </div>
+            <div class="skill">
+              <b>Mobile &amp; Low-code</b>
+              <span>React Native, Expo, Mendix, Streamlit</span>
+            </div>
+            <div class="skill">
+              <b>Tools &amp; Design</b>
+              <span>Git, GitHub, Docker, Vercel, Postman, VS Code, Figma, Adobe XD</span>
+            </div>
+          </section>
+
+          <section>
+            <h2>Certifications &amp; Achievements</h2>
+            <ul class="award">
+              <li>
+                <strong>Mendix Rapid Developer Certification</strong> — Certificate No. 95745, Jul
+                2025.
+              </li>
+              <li>
+                <strong>Conscientia '23 — 2nd place, C-Cubed</strong> — Indian Institute of Space
+                Science and Technology, Thiruvananthapuram.
+              </li>
+              <li>
+                <strong>Smart India Hackathon 2024</strong> — Grand Finale finalist, Ministry of
+                Education, Govt. of India.
+              </li>
+              <li>
+                <strong>Java Programming Virtual Internship</strong> — CodSoft, 4 weeks, Dec 2023.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Interests &amp; Languages</h2>
+            <div class="skill">
+              <b>Areas of interest</b>
+              <span>Problem Solving, Web Development, DBMS, UI/UX Design</span>
+            </div>
+            <div class="skill">
+              <b>Languages</b>
+              <span>English, Tamil</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="foot">
+        <span><b>Mounees Kumar R</b> — Full Stack Developer &amp; Mendix Developer</span>
+        <span>mounees072004@gmail.com · +91 63811 64194</span>
+      </div>
+    </div>
+  </body>
+</html>
