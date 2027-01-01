@@ -25,8 +25,7 @@ export function Footer() {
       </div>
       <div className="foot-row">
         <span>
-          © {new Date().getFullYear()} {portfolio.firstName} {portfolio.lastName}. Built with React
-          &amp; TypeScript.
+          © {new Date().getFullYear()} {portfolio.firstName} {portfolio.lastName}
         </span>
         <span>
           {portfolio.cityLabel}, India · {time} IST
