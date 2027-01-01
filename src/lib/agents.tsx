@@ -296,17 +296,25 @@ function startAgents(canvas: HTMLCanvasElement, names: string[]) {
 
   let raf = 0;
   let last = start;
+  let lastRender = 0;
 
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
     const t = Math.max(0, now - start) / 1000;
+    const gr = globe ? globe.getBoundingClientRect() : null;
+    const globeOn = !!gr && gr.width > 0 && gr.top < H * 0.95 && gr.bottom > 0;
+
+    // Ambient cursors drift slowly; once the page has settled, render them at
+    // half cadence (30fps). Element-building tasks and the contact globe still
+    // get full frame rate.
+    const ambientOnly = mode === 'work' && frames.length === 0 && queue.length === 0 && !globeOn;
+    if (ambientOnly && now - lastRender < 30) return;
+    lastRender = now;
+
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
     last = now;
     g.globalAlpha = 1;
     g.clearRect(0, 0, W, H);
-
-    const gr = globe ? globe.getBoundingClientRect() : null;
-    const globeOn = !!gr && gr.width > 0 && gr.top < H * 0.95 && gr.bottom > 0;
 
     if (mode === 'work') {
       assign(now);

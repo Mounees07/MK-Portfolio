@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolio, type VideoReel } from '../data/portfolio';
 import { useModal } from '../lib/useModal';
 import { AppScene } from './AppScene';
@@ -35,7 +36,7 @@ function ReelDialog({ reel, onClose }: { reel: VideoReel; onClose: () => void })
     return () => window.clearInterval(id);
   }, [reel.captions.length, step]);
 
-  return (
+  return createPortal(
     <div
       className="overlay"
       onMouseDown={(e) => {
@@ -85,7 +86,8 @@ function ReelDialog({ reel, onClose }: { reel: VideoReel; onClose: () => void })
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

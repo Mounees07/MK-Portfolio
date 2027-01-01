@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolio, type ProjectItem } from '../data/portfolio';
 import { useModal } from '../lib/useModal';
 import { AppScene, TIPS } from './AppScene';
@@ -18,7 +19,7 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
 
   const mailto = `mailto:${portfolio.email}?subject=${encodeURIComponent(`Question about ${project.title}`)}`;
 
-  return (
+  return createPortal(
     <div
       className="overlay"
       onMouseDown={(e) => {
@@ -95,7 +96,8 @@ function ProjectDialog({ project, onClose }: { project: ProjectItem; onClose: ()
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -119,8 +121,8 @@ export function Work() {
           Things I&apos;ve <em>shipped.</em>
         </h2>
         <p data-build="Text">
-          {projects.length} products built end to end for classrooms, campuses and everyday life —
-          from a learning platform to a symposium website. Tap any card to watch it work.
+          {projects.length} live demos — eight products built end to end for classrooms, campuses
+          and everyday life, plus both of my portfolio sites. Tap any card to watch it work.
         </p>
       </div>
 

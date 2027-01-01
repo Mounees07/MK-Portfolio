@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolio, type CertItem, type JourneyItem } from '../data/portfolio';
 import { useModal } from '../lib/useModal';
 import { CertArt, PhotoArt } from './Art';
@@ -7,7 +8,7 @@ import { CertArt, PhotoArt } from './Art';
 function PhotoDialog({ item, onClose }: { item: JourneyItem; onClose: () => void }) {
   const boxRef = useRef<HTMLDivElement>(null);
   useModal(onClose, boxRef);
-  return (
+  return createPortal(
     <div
       className="overlay"
       onMouseDown={(e) => {
@@ -25,7 +26,8 @@ function PhotoDialog({ item, onClose }: { item: JourneyItem; onClose: () => void
           {item.photoLabel} · {item.year}
         </span>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -33,7 +35,7 @@ function PhotoDialog({ item, onClose }: { item: JourneyItem; onClose: () => void
 function CertDialog({ cert, onClose }: { cert: CertItem; onClose: () => void }) {
   const boxRef = useRef<HTMLDivElement>(null);
   useModal(onClose, boxRef);
-  return (
+  return createPortal(
     <div
       className="overlay"
       onMouseDown={(e) => {
@@ -46,7 +48,8 @@ function CertDialog({ cert, onClose }: { cert: CertItem; onClose: () => void }) 
       <div className="cert-wrap" role="dialog" aria-modal="true" aria-label={`${cert.title} certificate`} ref={boxRef} tabIndex={-1}>
         <CertArt cert={cert} big />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

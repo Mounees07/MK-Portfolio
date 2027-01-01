@@ -6,33 +6,13 @@ import { HeroVideo } from './HeroVideo';
 /* Hero portrait — live cropped/keyed video or cut-out PNG fallback   */
 /* ------------------------------------------------------------------ */
 export function HeroPortrait() {
-  if (portfolio.heroVideoUrl) {
+  if (portfolio.heroVideoUrl || portfolio.heroPortraitUrl) {
     return (
       <HeroVideo
         src={portfolio.heroVideoUrl}
         poster={portfolio.heroPortraitUrl}
+        blink={portfolio.heroBlinkUrl}
       />
-    );
-  }
-
-  if (portfolio.heroPortraitUrl) {
-    return (
-      <div className="hero-portrait-wrap">
-        <span className="hero-hair-glow" aria-hidden="true" />
-        <img
-          className="hero-portrait-base"
-          src={portfolio.heroPortraitUrl}
-          alt={`${portfolio.firstName} ${portfolio.lastName}`}
-        />
-        {portfolio.heroBlinkUrl && (
-          <img
-            className="hero-portrait-blink"
-            src={portfolio.heroBlinkUrl}
-            alt=""
-            aria-hidden="true"
-          />
-        )}
-      </div>
     );
   }
 

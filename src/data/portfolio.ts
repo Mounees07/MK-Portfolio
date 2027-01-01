@@ -13,7 +13,9 @@ export type MockupType =
   | 'alumni'
   | 'events'
   | 'crowd'
-  | 'leofest';
+  | 'leofest'
+  | 'mkportfolio'
+  | 'mouneesportfolio';
 
 export interface VideoReel {
   id: string;
@@ -139,11 +141,11 @@ export const portfolio = {
   greeting: "Hello, I'm",
   roleLines: ['Full Stack Developer', 'Mendix & UI/UX Designer'],
   tagline:
-    'I build full-stack web and mobile apps that turn everyday work — classrooms, campuses, expenses and health — into simple, dependable software.',
+    'I turn classrooms, campuses, expenses and health into simple web and mobile apps.',
   location: 'Tamil Nadu, India',
   timezone: 'Asia/Kolkata',
   cityLabel: 'Tiruppur',
-  currentlyRole: 'Freelance Developer',
+  currentlyRole: 'Freelancer',
   statusHeadline: 'Full-Stack & Mendix Developer',
   availability: 'Open to Freelance & Collaborations',
   statusSubline:
@@ -155,8 +157,8 @@ export const portfolio = {
   resumeUrl: 'Mounesh_Kumar_Resume.pdf',
   quote: 'GREAT SOFTWARE IS BUILT ONE THOUGHTFUL LINE OF CODE AT A TIME.',
 
-  // Real photos: live looping studio video (auto-cropped & keyed over PORTFOLIO) with crisp PNG fallback.
-  heroVideoUrl: asset('mk-hero.mp4'),
+  // Real photos: pre-keyed looping studio video (transparent WebM over PORTFOLIO) with crisp PNG fallback.
+  heroVideoUrl: asset('mk-hero.webm'),
   heroPortraitUrl: asset('mk-hero-cutout.png'),
   heroBlinkUrl: asset('mk-hero-blink-clean.png'),
   aboutPhotoUrl: asset('mk-hero.jpg'),
@@ -474,6 +476,46 @@ export const portfolio = {
         'Event listings, accommodation info and an online registration section',
         'Built and shipped as overall student co-ordinator of Leofest2K24',
         'Static site hosted on GitHub Pages',
+      ],
+    },
+    {
+      id: 'mk-portfolio',
+      title: 'MK Portfolio',
+      badge: 'Live',
+      isLive: true,
+      description:
+        'The site you are on - a dark crimson portfolio with a neon canvas title, a pre-keyed portrait video, animated project demos and real certificate scans.',
+      liveUrl: 'https://mounees-kumar.vercel.app/',
+      repoUrl: 'https://github.com/Mounees07/MK-Portfolio',
+      mockupType: 'mkportfolio',
+      kind: 'Current portfolio · this site',
+      device: 'wide',
+      techStack: ['React 18', 'TypeScript', 'Vite', 'Canvas 2D', 'WebM', 'Vercel'],
+      highlights: [
+        'Neon canvas PORTFOLIO hero and hollow footer name ported from the reference animation',
+        'Pre-keyed transparent portrait video with sway, breathing and subtle pointer lean',
+        'Ten live project demos, certificate scans and an animated scroll journey',
+        'Agent cursors that frame and reveal each section, with reduced-motion fallbacks',
+      ],
+    },
+    {
+      id: 'mounees-portfolio',
+      title: 'Mounees Kumar Portfolio',
+      badge: 'Live',
+      isLive: true,
+      description:
+        'My first personal portfolio - a classic purple React single-page site with typewriter roles, skills, project modals, certificates, education and a contact form.',
+      liveUrl: 'https://mounees-kumar-portfolio.vercel.app/',
+      repoUrl: 'https://github.com/Mounees07/MouneesKumar_Portfolio',
+      mockupType: 'mouneesportfolio',
+      kind: 'First portfolio · 2025 build',
+      device: 'wide',
+      techStack: ['React 18', 'Create React App', 'Styled Components', 'MUI', 'EmailJS', 'Vercel'],
+      highlights: [
+        'Typewriter hero cycling through Full Stack, Mendix, UI/UX and Programmer roles',
+        'Skills grouped into frontend, backend and tools with their real logos',
+        'Projects with screenshots and detail modals, plus certificates and education timeline',
+        'Working contact form powered by EmailJS, still live on Vercel',
       ],
     },
   ] as ProjectItem[],

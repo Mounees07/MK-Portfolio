@@ -43,6 +43,16 @@ export const TIPS: Record<SceneType, string[]> = {
     'Built for the inter-college symposium at BIT',
     'Shipped as overall student co-ordinator of Leofest2K24',
   ],
+  mkportfolio: [
+    'A neon canvas PORTFOLIO hero with animated agent cursors',
+    'A pre-keyed portrait film and ten live project demos',
+    'Built with React 18, TypeScript and Vite, deployed on Vercel',
+  ],
+  mouneesportfolio: [
+    'My first portfolio: a typewriter hero and purple theme',
+    'Skills, project modals, certificates and education in one scroll',
+    'React 18 Create React App site with an EmailJS contact form',
+  ],
 };
 
 const BARS = (s: number) => [58, 74, 46, 86, 66, 92, 52].map((h, i) => ({
@@ -61,7 +71,9 @@ export function AppScene({
 }) {
   const s = step;
   const tip = TIPS[type][s % TIPS[type].length];
-  const cls = `scene${wide ? ' is-wide' : ''}`;
+  const cls = `scene${wide ? ' is-wide' : ''}${
+    type === 'mkportfolio' || type === 'mouneesportfolio' ? ' pf-scene' : ''
+  }`;
 
   /* ------------------------------------------------------------------ */
   if (type === 'acadexa') {
@@ -523,6 +535,84 @@ export function AppScene({
             <span>Sanitation</span>
             <span>Electricity</span>
             <span>Water</span>
+          </div>
+
+          <div className="sc-toast">{tip}</div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------------ */
+  if (type === 'mkportfolio' || type === 'mouneesportfolio') {
+    const mk = type === 'mkportfolio';
+    const feats = mk
+      ? [
+          { b: 'Neon hero + agent cursors', s: 'Canvas 2D animation' },
+          { b: 'Portrait film + live demos', s: 'WebM video, 10 projects' },
+        ]
+      : [
+          { b: 'Typewriter hero, purple theme', s: 'React 18 · styled-components' },
+          { b: 'Projects, certificates, contact', s: 'MUI icons · EmailJS form' },
+        ];
+    const facts = mk
+      ? [
+          ['Stack', 'React 18 · TypeScript · Vite'],
+          ['Motion', 'Canvas 2D + WebM'],
+        ]
+      : [
+          ['Stack', 'React 18 · Create React App'],
+          ['UI & Form', 'Styled Components'],
+        ];
+    const active = s % feats.length;
+    return (
+      <div className={cls} data-scene={type} data-step={s}>
+        <div className="sc-top">
+          <span className="sc-logo">{mk ? 'MK Portfolio' : 'Mounees Portfolio'}</span>
+          <span className="sc-live">{mk ? 'mounees-kumar.vercel.app' : 'Live on Vercel'}</span>
+        </div>
+        <div className="sc-body">
+          <div className="sc-card sc-hero pf-hero">
+            <span className="sc-k">{mk ? 'Current portfolio · React + Vite' : 'First portfolio · classic React'}</span>
+            <b className="sc-big pf-title">{mk ? 'PORTFOLIO' : 'MOUNEES KUMAR R'}</b>
+            <div className="sc-mini">
+              <span>{mk ? 'Neon canvas hero & portrait film' : 'Typewriter hero & project cards'}</span>
+              <span className="ok">Live</span>
+            </div>
+          </div>
+
+          <div className="sc-cols">
+            <div className="sc-card pf-gets">
+              <div className="sc-sec">
+                <span>What&apos;s inside</span>
+                <span>{mk ? 'This site' : '2025 build'}</span>
+              </div>
+              <div className="sc-list">
+                {feats.map((f, i) => (
+                  <div className={`sc-row${active === i ? ' is-active' : ''}`} key={f.b}>
+                    <div>
+                      <b>{f.b}</b>
+                      <small>{f.s}</small>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="sc-card pf-info">
+              <div className="sc-sec">
+                <span>At a glance</span>
+                <span>Live on Vercel</span>
+              </div>
+              <ul className="lf-list pf-facts">
+                {facts.map(([k, v]) => (
+                  <li key={k}>
+                    <span>{k}</span>
+                    <b>{v}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="sc-toast">{tip}</div>

@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { portfolio } from '../data/portfolio';
+import { useNeon } from '../lib/neon';
 import { HeroPortrait } from './Art';
 
 function splitStat(value: string) {
@@ -7,15 +9,20 @@ function splitStat(value: string) {
   return { num, suffix };
 }
 
+const WORD = 'PORTFOLIO';
+
 export function Hero() {
+  const wordRef = useRef<HTMLDivElement>(null);
+  useNeon(wordRef, WORD);
+
   return (
     <header id="home" className="hero" data-nav>
       <div className="floor" aria-hidden="true" />
 
-      {/* the giant word behind the portrait */}
-      <div className="word" aria-hidden="true">
-        {'PORTFOLIO'.split('').map((ch, i) => (
-          <span key={i} data-char={ch} style={{ ['--i' as string]: i }}>
+      {/* the giant neon word behind the portrait */}
+      <div ref={wordRef} className="word" data-t={WORD} aria-hidden="true">
+        {WORD.split('').map((ch, i) => (
+          <span key={i} style={{ ['--i' as string]: i }}>
             {ch}
           </span>
         ))}
@@ -55,22 +62,10 @@ export function Hero() {
 
       <div className="side">
         <section className="card now" data-build="Frame">
-          <div className="now-top">
-            <img
-              className="avatar"
-              src={portfolio.avatarUrl}
-              alt={`${portfolio.firstName} ${portfolio.lastName}`}
-              width={52}
-              height={52}
-            />
-            <div>
-              <p className="mono">
-                <span>Currently · {portfolio.currentlyRole}</span>
-                <span>{portfolio.cityLabel}, India</span>
-              </p>
-              <span className="now-live">{portfolio.availability}</span>
-            </div>
-          </div>
+          <p className="mono">
+            <span>Currently · {portfolio.currentlyRole}</span>
+            <span>{portfolio.cityLabel}, India</span>
+          </p>
           <h2>{portfolio.statusHeadline}</h2>
           <p>{portfolio.statusSubline}</p>
         </section>
