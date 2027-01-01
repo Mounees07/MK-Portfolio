@@ -58,7 +58,16 @@ export function Navbar() {
 
   return (
     <nav ref={navRef} aria-label="Main">
-      <a className="logo" href="#home" aria-label="Back to top" onClick={() => setActive(0)}>
+      <a
+        className="logo"
+        href="/"
+        aria-label="Refresh portfolio"
+        onClick={(e) => {
+          e.preventDefault();
+          window.scrollTo(0, 0);
+          window.location.href = `${window.location.pathname}${window.location.search}`;
+        }}
+      >
         {portfolio.monogram}
       </a>
       <span
