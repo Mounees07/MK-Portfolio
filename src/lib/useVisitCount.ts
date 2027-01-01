@@ -37,7 +37,10 @@ export function useVisitCount(): number | null {
     }
 
     const host = window.location.hostname;
-    const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+    const isProdDomain = host === 'mounees-kumar.vercel.app';
+    const isBot =
+      navigator.webdriver === true ||
+      /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview/i.test(navigator.userAgent);
 
     let isOwner = false;
     let alreadyCounted = false;
@@ -48,7 +51,7 @@ export function useVisitCount(): number | null {
       // ignore storage errors
     }
 
-    const endpoint = isLocal || isOwner || alreadyCounted ? 'get' : 'hit';
+    const endpoint = !isProdDomain || isBot || isOwner || alreadyCounted ? 'get' : 'hit';
 
     fetch(`https://abacus.jasoncameron.dev/${endpoint}/${NAMESPACE}/${KEY}`)
       .then((res) => (res.ok ? res.json() : null))
